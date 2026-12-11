@@ -20,4 +20,4 @@ compinit
 # Loading oh-my-posh and atuin
 eval "$(oh-my-posh init zsh --config /home/z4na14/.config/oh-my-posh/theme.json)"
 eval "$(atuin init zsh)"
-
+eval "$(thefuck --alias)"
