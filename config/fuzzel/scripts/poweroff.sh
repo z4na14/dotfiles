@@ -15,7 +15,7 @@ case "$chosen" in
         ;;
     *Log*)
         # Safely exits your Wayland compositor (works for Hyprland, Sway, etc.)
-        loginctl terminate-user "$USER"
+        loginctl kill-session $XDG_SESSION_ID
         ;;
     *Lock*)
         hyprlock
