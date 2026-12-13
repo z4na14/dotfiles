@@ -1,78 +1,3 @@
--- Reads the matugen-generated palette (colorscheme.json) and returns it
--- as a Lua table, e.g. { surface = "#0e1416", primary = "#83d2e3", ... }
--- Returns nil if the file is missing or contains invalid JSON.
-local function get_palette()
-	local palette_path = vim.fn.expand("~/.config/nvim/colorscheme.json")
-
-	local file_lines, read_err = vim.fn.readfile(palette_path)
-	if not file_lines then
-		vim.notify("matugen: could not read palette file: " .. palette_path, vim.log.levels.WARN)
-		return nil
-	end
-
-	local raw_json = table.concat(file_lines, "\n")
-
-	local decode_ok, palette_or_err = pcall(vim.fn.json_decode, raw_json)
-	if not decode_ok then
-		vim.notify("matugen: failed to parse palette JSON: " .. tostring(palette_or_err), vim.log.levels.WARN)
-		return nil
-	end
-
-	return palette_or_err
-end
-
-local palette = get_palette() or {}
-
-local function apply_float_highlights()
-	local set = vim.api.nvim_set_hl
-	local bg = palette.surface
-	local fg = palette.on_surface
-	local border = palette.outline
-
-	set(0, "NormalFloat", { bg = bg, fg = fg })
-	set(0, "FloatBorder", { bg = bg, fg = border })
-
-	set(0, "WhichKeyFloat", { bg = bg })
-	set(0, "WhichKeyBorder", { bg = bg, fg = border })
-
-	set(0, "NeoTreeNormal", { bg = bg, fg = fg })
-	set(0, "NeoTreeNormalNC", { bg = bg, fg = fg })
-
-	-- Telescope: overall + per-section (prompt/results/preview each have their own bg)
-	set(0, "TelescopeNormal", { bg = bg, fg = fg })
-	set(0, "TelescopeBorder", { bg = bg, fg = border })
-
-	set(0, "TelescopePromptNormal", { bg = bg, fg = fg })
-	set(0, "TelescopePromptBorder", { bg = bg, fg = border })
-	set(0, "TelescopePromptTitle", { bg = bg, fg = palette.primary })
-
-	set(0, "TelescopeResultsNormal", { bg = bg, fg = fg })
-	set(0, "TelescopeResultsBorder", { bg = bg, fg = border })
-	set(0, "TelescopeResultsTitle", { bg = bg, fg = palette.primary })
-
-	set(0, "TelescopePreviewNormal", { bg = bg, fg = fg })
-	set(0, "TelescopePreviewBorder", { bg = bg, fg = border })
-	set(0, "TelescopePreviewTitle", { bg = bg, fg = palette.primary })
-
-	set(0, "NoicePopup", { bg = bg })
-	set(0, "NoicePopupBorder", { bg = bg, fg = border })
-	set(0, "NoiceCmdlinePopup", { bg = bg })
-	set(0, "NoiceCmdlinePopupBorder", { bg = bg, fg = border })
-	set(0, "NoiceCmdlinePopupBorderSearch", { bg = bg, fg = border })
-	set(0, "NoiceCmdlineIcon", { bg = bg, fg = fg })
-	set(0, "NoiceCmdlineIconSearch", { bg = bg, fg = fg })
-
-	set(0, "Cursor", { bg = palette.primary, fg = palette.on_primary })
-end
-
-apply_float_highlights()
-
-vim.api.nvim_create_autocmd("ColorScheme", {
-	callback = apply_float_highlights,
-})
-
--- #######################################################################################################
-
 return {
 
 	-- Tab for open files
@@ -94,30 +19,36 @@ return {
 				color_icons = true,
 			},
 
+			-- Reference the scheme's own BufferLine groups so the icon
+			-- patches use exactly the same background as their tab.
 			highlights = {
-				fill                = { bg = palette.surface },
-				background          = { bg = palette.surface_low, fg = palette.on_surface_variant },
+				fill = { bg = { attribute = "bg", highlight = "BufferLineFill" } },
 
-				buffer_visible      = { bg = palette.surface_low, fg = palette.on_surface_variant },
-				buffer_selected     = {
-					bg = palette.surface_high,
-					fg = palette.on_surface,
+				background = {
+					bg = { attribute = "bg", highlight = "BufferLineBackground" },
+					fg = { attribute = "fg", highlight = "BufferLineBackground" },
+				},
+
+				buffer_visible = {
+					bg = { attribute = "bg", highlight = "BufferLineBufferVisible" },
+					fg = { attribute = "fg", highlight = "BufferLineBufferVisible" },
+				},
+				buffer_selected = {
+					bg = { attribute = "bg", highlight = "BufferLineBufferSelected" },
+					fg = { attribute = "fg", highlight = "BufferLineBufferSelected" },
 					bold = true,
 				},
 
-				-- these are what actually control the icon patch
-				-- omit fg here so each filetype's own icon color is kept,
-				-- only bg is forced to match the tab
-				diagnostic_selected = { bg = palette.surface_high },
-				diagnostic_visible  = { bg = palette.surface_low },
-				hint_selected       = { bg = palette.surface_high },
-				hint_visible        = { bg = palette.surface_low },
-				info_selected       = { bg = palette.surface_high },
-				info_visible        = { bg = palette.surface_low },
-				warning_selected    = { bg = palette.surface_high },
-				warning_visible     = { bg = palette.surface_low },
-				error_selected      = { bg = palette.surface_high },
-				error_visible       = { bg = palette.surface_low },
+				diagnostic_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
+				diagnostic_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
+				hint_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
+				hint_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
+				info_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
+				info_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
+				warning_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
+				warning_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
+				error_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
+				error_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
 			},
 		},
 	},
