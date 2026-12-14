@@ -1,10 +1,4 @@
--- Colorscheme, then clear the editor background so the terminal shows through.
+-- Neutral greyscale colorscheme matching the rest of the system.
+-- Background stays transparent so the terminal shows through.
 vim.opt.termguicolors = true
-vim.cmd.colorscheme("catppuccin")
-
-vim.cmd([[
-  highlight Normal guibg=none
-  highlight NonText guibg=none
-  highlight Normal ctermbg=none
-  highlight NonText ctermbg=none
-]])
+vim.cmd.colorscheme("grey")
