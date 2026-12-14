@@ -58,7 +58,7 @@ install_laptop () {
 
     # Modify copied waybar config to the laptop one
     rm -f ~/.config/waybar/config.jsonc
-    ln -s ~/.config/waybar/config_laptop.jsonc ~/.config/waybar/config.jsonc
+    ln ~/.config/waybar/config_laptop.jsonc ~/.config/waybar/config.jsonc
 }
 
 install_nvidia () {
