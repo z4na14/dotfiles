@@ -22,13 +22,13 @@ SHELL_PACKAGES="kitty zsh mako pipewire-pulse wireplumber uwsm xdg-desktop-porta
                 python-pywebview python-pipx less xcur2png dnsmasq pipewire-libcamera \
                 sof-firmware alsa-ucm-conf which font-manager dosfstools mtools man-db \
                 ghostscript libappindicator libcanberra libical libnotify poppler-glib noto-fonts-cjk \
-                go scrcpy aspell-en aspell-es tinyxxd thefuck"
+                go scrcpy aspell-en aspell-es tinyxxd thefuck gnome-themes-extra"
 
 # Utilities
 UTILITY_PACKAGES="obs-studio mpv zathura zathura-pdf-poppler papers xarchiver unrar \
                   nwg-displays nwg-look qt5ct qt6ct qalculate-qt firefox \
                   btop atuin senpai syncthing syncthingtray claws-mail termdown tenacity \
-				  planify"
+				  planify fsearch"
 
 # Normal apps for myself
 APPS_BASE="obsidian gimp inkscape blender yt-dlp easytag filezilla keepassxc \
@@ -177,7 +177,7 @@ install_aur_helper () {
 }
 
 get_aur_apps () {
-    AUR_APPS="millennium zen-browser-bin ungoogled-chromium-bin protonup-qt fsearch opentabletdriver qdiskinfo sonora-bin"
+    AUR_APPS="millennium zen-browser-bin ungoogled-chromium-bin protonup-qt opentabletdriver qdiskinfo sonora-bin"
     paru -Syy $AUR_APPS
 }
 
