@@ -3,7 +3,7 @@
  * Static palette for Waybar; edit these values to retheme.
  */
 
-@define-color background #0e0f10;
+@define-color background #151719;
 
 @define-color error #9e5050;
 
@@ -51,11 +51,11 @@
 
 @define-color outline #7b8790;
 
-@define-color outline_variant #34373c;
+@define-color outline_variant #3d4146;
 
 @define-color primary #7b8790;
 
-@define-color primary_container #1b1d20;
+@define-color primary_container #232629;
 
 @define-color primary_fixed #868a90;
 
@@ -65,7 +65,7 @@
 
 @define-color secondary #868a90;
 
-@define-color secondary_container #1b1d20;
+@define-color secondary_container #232629;
 
 @define-color secondary_fixed #868a90;
 
@@ -73,29 +73,29 @@
 
 @define-color shadow #0f1011;
 
-@define-color surface #0e0f10;
+@define-color surface #151719;
 
-@define-color surface_bright #1b1d20;
+@define-color surface_bright #232629;
 
-@define-color surface_container #151719;
+@define-color surface_container #1c1f22;
 
-@define-color surface_container_high #1b1d20;
+@define-color surface_container_high #232629;
 
-@define-color surface_container_highest #222427;
+@define-color surface_container_highest #2a2d31;
 
-@define-color surface_container_low #121315;
+@define-color surface_container_low #191b1e;
 
-@define-color surface_container_lowest #0b0c0d;
+@define-color surface_container_lowest #111214;
 
-@define-color surface_dim #0e0f10;
+@define-color surface_dim #151719;
 
 @define-color surface_tint #7b8790;
 
-@define-color surface_variant #1b1d20;
+@define-color surface_variant #232629;
 
 @define-color tertiary #868a90;
 
-@define-color tertiary_container #1b1d20;
+@define-color tertiary_container #232629;
 
 @define-color tertiary_fixed #868a90;
 
