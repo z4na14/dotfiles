@@ -1,8 +1,8 @@
-# Grey colorscheme; edit these values to retheme.
+# Neutral dark colorscheme; edit these values to retheme.
 
-background-color=#1e1f22
-text-color=#dedede
-border-color=#7aa2c8
+background-color=#0e0f10
+text-color=#d2d4d6
+border-color=#7b8790
 
 # Per-mode settings
 
@@ -14,4 +14,4 @@ on-notify=none
 on-notify=none
 
 [urgency=high]
-border-color=#c05a5a
+border-color=#9e5050
