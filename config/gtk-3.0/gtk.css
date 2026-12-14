@@ -1,0 +1,200 @@
+/* Darker Adwaita backgrounds matching the system/waybar palette (#151719). */
+@define-color theme_fg_color #e6e7e9;
+@define-color theme_text_color #ffffff;
+@define-color theme_bg_color #151719;
+@define-color theme_base_color #151719;
+@define-color theme_selected_bg_color #7b8790;
+@define-color theme_selected_fg_color #0f1011;
+@define-color insensitive_bg_color #111214;
+@define-color insensitive_fg_color #868a90;
+@define-color insensitive_base_color #151719;
+@define-color theme_unfocused_fg_color #9aa0a6;
+@define-color theme_unfocused_text_color #ffffff;
+@define-color theme_unfocused_bg_color #151719;
+@define-color theme_unfocused_base_color #151719;
+@define-color theme_unfocused_selected_bg_color #7b8790;
+@define-color theme_unfocused_selected_fg_color #0f1011;
+@define-color borders #0d0e0f;
+@define-color unfocused_borders #111214;
+@define-color content_view_bg #151719;
+@define-color text_view_bg #1c1f22;
+
+/* Explicit overrides because GTK loads theme CSS in a separate provider. */
+window,
+window.background,
+dialog,
+dialog.background,
+messagedialog,
+messagedialog.background,
+.background {
+    background-color: #151719;
+    color: #e6e7e9;
+}
+
+headerbar,
+.titlebar,
+toolbar,
+.toolbar {
+    background-color: #151719;
+    color: #e6e7e9;
+    border-color: #2a2d31;
+}
+
+.view,
+treeview.view,
+textview.view,
+textview text,
+iconview,
+list,
+listview {
+    background-color: #151719;
+    color: #e6e7e9;
+}
+
+popover,
+popover.background,
+menu,
+.menu,
+.context-menu {
+    background-color: #1c1f22;
+    color: #e6e7e9;
+}
+
+entry,
+spinbutton,
+combobox button {
+    background-color: #1c1f22;
+    color: #e6e7e9;
+    border-color: #2a2d31;
+}
+
+.sidebar,
+list.navigation-sidebar,
+placessidebar,
+stacksidebar {
+    background-color: #111214;
+    color: #e6e7e9;
+}
+
+/* Preserve clear selection/hover/checked states with the system accent. */
+*:selected,
+*:selected:focus {
+    background-color: #7b8790;
+    color: #0f1011;
+}
+
+treeview.view:hover,
+list row:hover,
+listview row:hover,
+gridview child:hover,
+row:hover,
+iconview:hover,
+flowboxchild:hover {
+    background-color: #1c1f22;
+    color: #e6e7e9;
+}
+
+entry selection,
+textview text selection,
+label selection {
+    background-color: #7b8790;
+    color: #0f1011;
+}
+
+menuitem:hover,
+menu menuitem:hover,
+.modelbutton:hover,
+popover button:hover {
+    background-color: #2a2d31;
+    color: #ffffff;
+}
+
+button:checked,
+togglebutton:checked,
+headerbar button:checked,
+toolbar button:checked {
+    background-color: #7b8790;
+    color: #0f1011;
+    border-color: #7b8790;
+}
+
+/* Flatten theme gradients/effects on top bars so they match the system grey. */
+headerbar,
+headerbar.titlebar,
+.titlebar,
+toolbar,
+.toolbar,
+menubar,
+.menubar {
+    background-image: none;
+    background-color: #151719;
+    color: #e6e7e9;
+    border-color: #2a2d31;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+headerbar:backdrop,
+headerbar.titlebar:backdrop,
+.titlebar:backdrop,
+toolbar:backdrop,
+.toolbar:backdrop,
+menubar:backdrop {
+    background-image: none;
+    background-color: #151719;
+    color: #9aa0a6;
+    box-shadow: none;
+}
+
+headerbar button,
+headerbar .titlebutton,
+.titlebar button,
+.titlebar .titlebutton,
+toolbar button,
+.toolbar button,
+menubar > menuitem {
+    background-image: none;
+    background-color: transparent;
+    color: #e6e7e9;
+    border-color: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+headerbar button:hover,
+headerbar .titlebutton:hover,
+.titlebar button:hover,
+.titlebar .titlebutton:hover,
+toolbar button:hover,
+.toolbar button:hover,
+menubar > menuitem:hover {
+    background-image: none;
+    background-color: #1c1f22;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+headerbar button:checked,
+headerbar button:active,
+.titlebar button:checked,
+.titlebar button:active,
+toolbar button:checked,
+toolbar button:active,
+.toolbar button:checked,
+.toolbar button:active {
+    background-image: none;
+    background-color: #7b8790;
+    color: #0f1011;
+    border-color: #7b8790;
+    box-shadow: none;
+}
+
+headerbar button:disabled,
+.toolbar button:disabled,
+toolbar button:disabled,
+menubar > menuitem:disabled {
+    background-image: none;
+    background-color: transparent;
+    color: #6e7278;
+    box-shadow: none;
+}

@@ -24,7 +24,10 @@
     "number": "#a9845f",
     "comment": "#666a70",
     "outline": "#7b8790",
-    "outline_variant": "#34373c"
+    "outline_variant": "#34373c",
+    "menu": "#222427",
+    "diff_added_bg": "#16201b",
+    "diff_removed_bg": "#241717"
   },
   "theme": {
     "primary": {
@@ -68,12 +71,12 @@
       "light": "background"
     },
     "backgroundPanel": {
-      "dark": "background",
-      "light": "background"
+      "dark": "surface",
+      "light": "surface"
     },
     "backgroundElement": {
-      "dark": "background",
-      "light": "background"
+      "dark": "surface_variant",
+      "light": "surface_variant"
     },
     "border": {
       "dark": "subtle",
@@ -112,16 +115,16 @@
       "light": "error"
     },
     "diffAddedBg": {
-      "dark": "background",
-      "light": "background"
+      "dark": "diff_added_bg",
+      "light": "diff_added_bg"
     },
     "diffRemovedBg": {
-      "dark": "background",
-      "light": "background"
+      "dark": "diff_removed_bg",
+      "light": "diff_removed_bg"
     },
     "diffContextBg": {
-      "dark": "background",
-      "light": "background"
+      "dark": "surface",
+      "light": "surface"
     },
     "diffLineNumber": {
       "dark": "comment",
@@ -226,6 +229,10 @@
     "syntaxPunctuation": {
       "dark": "on_surface_variant",
       "light": "on_surface_variant"
+    },
+    "backgroundMenu": {
+      "dark": "menu",
+      "light": "menu"
     }
   }
 }

@@ -1,0 +1,136 @@
+/* Darker GTK4 / libadwaita backgrounds matching the system palette (#151719).
+ * Keep selectors scoped to top-level chrome so app CSS (e.g. Planify) still works. */
+@define-color theme_fg_color #e6e7e9;
+@define-color theme_text_color #ffffff;
+@define-color theme_bg_color #151719;
+@define-color theme_base_color #151719;
+@define-color theme_selected_bg_color #7b8790;
+@define-color theme_selected_fg_color #0f1011;
+@define-color insensitive_bg_color #111214;
+@define-color insensitive_fg_color #868a90;
+@define-color insensitive_base_color #151719;
+@define-color borders #0d0e0f;
+@define-color unfocused_borders #111214;
+@define-color content_view_bg #151719;
+@define-color text_view_bg #1c1f22;
+
+/* libadwaita colors */
+@define-color window_bg_color #151719;
+@define-color window_fg_color #e6e7e9;
+@define-color view_bg_color #151719;
+@define-color view_fg_color #e6e7e9;
+@define-color headerbar_bg_color #151719;
+@define-color headerbar_fg_color #e6e7e9;
+@define-color headerbar_border_color #2a2d31;
+@define-color headerbar_backdrop_color #151719;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+@define-color sidebar_bg_color #151719;
+@define-color sidebar_fg_color #e6e7e9;
+@define-color sidebar_backdrop_color #151719;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color secondary_sidebar_bg_color #111214;
+@define-color secondary_sidebar_fg_color #e6e7e9;
+@define-color secondary_sidebar_backdrop_color #111214;
+@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.25);
+@define-color card_bg_color #1c1f22;
+@define-color card_fg_color #e6e7e9;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+@define-color dialog_bg_color #151719;
+@define-color dialog_fg_color #e6e7e9;
+@define-color popover_bg_color #1c1f22;
+@define-color popover_fg_color #e6e7e9;
+@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+
+/* Window backgrounds only; do not clobber app-defined widget/list colors. */
+window,
+window.background,
+window.solid-csd,
+dialog,
+dialog.background,
+messagedialog,
+messagedialog.background {
+    background-color: #151719;
+    color: #e6e7e9;
+}
+
+/* Flatten theme gradients/effects on top bars so they match the system grey. */
+headerbar,
+headerbar.titlebar,
+.titlebar,
+toolbar,
+.toolbar,
+menubar,
+.menubar {
+    background-image: none;
+    background-color: #151719;
+    color: #e6e7e9;
+    border-color: #2a2d31;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+headerbar:backdrop,
+headerbar.titlebar:backdrop,
+.titlebar:backdrop,
+toolbar:backdrop,
+.toolbar:backdrop,
+menubar:backdrop {
+    background-image: none;
+    background-color: #151719;
+    color: #9aa0a6;
+    box-shadow: none;
+}
+
+headerbar button,
+headerbar .titlebutton,
+.titlebar button,
+.titlebar .titlebutton,
+toolbar button,
+.toolbar button,
+menubar > menuitem {
+    background-image: none;
+    background-color: transparent;
+    color: #e6e7e9;
+    border-color: transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+headerbar button:hover,
+headerbar .titlebutton:hover,
+.titlebar button:hover,
+.titlebar .titlebutton:hover,
+toolbar button:hover,
+.toolbar button:hover,
+menubar > menuitem:hover {
+    background-image: none;
+    background-color: #1c1f22;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+headerbar button:checked,
+headerbar button:active,
+.titlebar button:checked,
+.titlebar button:active,
+toolbar button:checked,
+toolbar button:active,
+.toolbar button:checked,
+.toolbar button:active {
+    background-image: none;
+    background-color: #7b8790;
+    color: #0f1011;
+    border-color: #7b8790;
+    box-shadow: none;
+}
+
+headerbar button:disabled,
+.toolbar button:disabled,
+toolbar button:disabled,
+menubar > menuitem:disabled {
+    background-image: none;
+    background-color: transparent;
+    color: #6e7278;
+    box-shadow: none;
+}
