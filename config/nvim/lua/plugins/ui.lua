@@ -1,3 +1,5 @@
+-- Bar colors come from the colorscheme itself: bufferline reads the
+-- scheme's TabLine* groups instead of hardcoding colors.
 return {
 
 	-- Tab for open files
@@ -19,36 +21,38 @@ return {
 				color_icons = true,
 			},
 
-			-- Reference the scheme's own BufferLine groups so the icon
-			-- patches use exactly the same background as their tab.
 			highlights = {
-				fill = { bg = { attribute = "bg", highlight = "BufferLineFill" } },
+				fill = { bg = { attribute = "bg", highlight = "TabLineFill" } },
 
 				background = {
-					bg = { attribute = "bg", highlight = "BufferLineBackground" },
-					fg = { attribute = "fg", highlight = "BufferLineBackground" },
+					bg = { attribute = "bg", highlight = "TabLine" },
+					fg = { attribute = "fg", highlight = "TabLine" },
 				},
 
 				buffer_visible = {
-					bg = { attribute = "bg", highlight = "BufferLineBufferVisible" },
-					fg = { attribute = "fg", highlight = "BufferLineBufferVisible" },
+					bg = { attribute = "bg", highlight = "TabLine" },
+					fg = { attribute = "fg", highlight = "TabLineSel" },
+					bold = true,
 				},
 				buffer_selected = {
-					bg = { attribute = "bg", highlight = "BufferLineBufferSelected" },
-					fg = { attribute = "fg", highlight = "BufferLineBufferSelected" },
+					bg = { attribute = "bg", highlight = "TabLineSel" },
+					fg = { attribute = "fg", highlight = "TabLineSel" },
 					bold = true,
 				},
 
-				diagnostic_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
-				diagnostic_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
-				hint_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
-				hint_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
-				info_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
-				info_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
-				warning_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
-				warning_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
-				error_selected = { bg = { attribute = "bg", highlight = "BufferLineBufferSelected" } },
-				error_visible = { bg = { attribute = "bg", highlight = "BufferLineBufferVisible" } },
+				-- these are what actually control the icon patch
+				-- omit fg here so each filetype's own icon color is kept,
+				-- only bg is taken from the current tab
+				diagnostic_selected = { bg = { attribute = "bg", highlight = "TabLineSel" } },
+				diagnostic_visible = { bg = { attribute = "bg", highlight = "TabLine" } },
+				hint_selected = { bg = { attribute = "bg", highlight = "TabLineSel" } },
+				hint_visible = { bg = { attribute = "bg", highlight = "TabLine" } },
+				info_selected = { bg = { attribute = "bg", highlight = "TabLineSel" } },
+				info_visible = { bg = { attribute = "bg", highlight = "TabLine" } },
+				warning_selected = { bg = { attribute = "bg", highlight = "TabLineSel" } },
+				warning_visible = { bg = { attribute = "bg", highlight = "TabLine" } },
+				error_selected = { bg = { attribute = "bg", highlight = "TabLineSel" } },
+				error_visible = { bg = { attribute = "bg", highlight = "TabLine" } },
 			},
 		},
 	},
