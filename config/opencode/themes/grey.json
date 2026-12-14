@@ -1,0 +1,231 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "defs": {
+    "accent": "#7aa2c8",
+    "on_accent": "#16171a",
+    "secondary": "#9aa7b8",
+    "on_secondary": "#16171a",
+    "surface": "#2b2d30",
+    "on_surface": "#dedede",
+    "surface_variant": "#35373b",
+    "on_surface_variant": "#9a9da2",
+    "subtle": "#3a3c40",
+    "background": "transparent",
+    "on_background": "#dedede",
+    "error": "#c05a5a",
+    "on_error": "#16171a",
+    "warning": "#d9a06f",
+    "success": "#9ec27f",
+    "info": "#7dc4c7",
+    "keyword": "#c49bd4",
+    "function": "#7aa2c8",
+    "type": "#7dc4c7",
+    "string": "#9ec27f",
+    "number": "#d9a06f",
+    "comment": "#7a7e85",
+    "outline": "#7aa2c8",
+    "outline_variant": "#55585e"
+  },
+  "theme": {
+    "primary": {
+      "dark": "accent",
+      "light": "accent"
+    },
+    "secondary": {
+      "dark": "secondary",
+      "light": "secondary"
+    },
+    "accent": {
+      "dark": "accent",
+      "light": "accent"
+    },
+    "error": {
+      "dark": "error",
+      "light": "error"
+    },
+    "warning": {
+      "dark": "warning",
+      "light": "warning"
+    },
+    "success": {
+      "dark": "success",
+      "light": "success"
+    },
+    "info": {
+      "dark": "info",
+      "light": "info"
+    },
+    "text": {
+      "dark": "on_surface",
+      "light": "on_surface"
+    },
+    "textMuted": {
+      "dark": "on_surface_variant",
+      "light": "on_surface_variant"
+    },
+    "background": {
+      "dark": "background",
+      "light": "background"
+    },
+    "backgroundPanel": {
+      "dark": "background",
+      "light": "background"
+    },
+    "backgroundElement": {
+      "dark": "background",
+      "light": "background"
+    },
+    "border": {
+      "dark": "subtle",
+      "light": "subtle"
+    },
+    "borderActive": {
+      "dark": "outline",
+      "light": "outline"
+    },
+    "borderSubtle": {
+      "dark": "subtle",
+      "light": "subtle"
+    },
+    "diffAdded": {
+      "dark": "success",
+      "light": "success"
+    },
+    "diffRemoved": {
+      "dark": "error",
+      "light": "error"
+    },
+    "diffContext": {
+      "dark": "comment",
+      "light": "comment"
+    },
+    "diffHunkHeader": {
+      "dark": "info",
+      "light": "info"
+    },
+    "diffHighlightAdded": {
+      "dark": "success",
+      "light": "success"
+    },
+    "diffHighlightRemoved": {
+      "dark": "error",
+      "light": "error"
+    },
+    "diffAddedBg": {
+      "dark": "background",
+      "light": "background"
+    },
+    "diffRemovedBg": {
+      "dark": "background",
+      "light": "background"
+    },
+    "diffContextBg": {
+      "dark": "background",
+      "light": "background"
+    },
+    "diffLineNumber": {
+      "dark": "comment",
+      "light": "comment"
+    },
+    "diffAddedLineNumberBg": {
+      "dark": "background",
+      "light": "background"
+    },
+    "diffRemovedLineNumberBg": {
+      "dark": "background",
+      "light": "background"
+    },
+    "markdownText": {
+      "dark": "on_surface",
+      "light": "on_surface"
+    },
+    "markdownHeading": {
+      "dark": "accent",
+      "light": "accent"
+    },
+    "markdownLink": {
+      "dark": "info",
+      "light": "info"
+    },
+    "markdownLinkText": {
+      "dark": "success",
+      "light": "success"
+    },
+    "markdownCode": {
+      "dark": "warning",
+      "light": "warning"
+    },
+    "markdownBlockQuote": {
+      "dark": "comment",
+      "light": "comment"
+    },
+    "markdownEmph": {
+      "dark": "keyword",
+      "light": "keyword"
+    },
+    "markdownStrong": {
+      "dark": "on_surface",
+      "light": "on_surface"
+    },
+    "markdownHorizontalRule": {
+      "dark": "subtle",
+      "light": "subtle"
+    },
+    "markdownListItem": {
+      "dark": "accent",
+      "light": "accent"
+    },
+    "markdownListEnumeration": {
+      "dark": "warning",
+      "light": "warning"
+    },
+    "markdownImage": {
+      "dark": "info",
+      "light": "info"
+    },
+    "markdownImageText": {
+      "dark": "success",
+      "light": "success"
+    },
+    "markdownCodeBlock": {
+      "dark": "on_surface",
+      "light": "on_surface"
+    },
+    "syntaxComment": {
+      "dark": "comment",
+      "light": "comment"
+    },
+    "syntaxKeyword": {
+      "dark": "keyword",
+      "light": "keyword"
+    },
+    "syntaxFunction": {
+      "dark": "function",
+      "light": "function"
+    },
+    "syntaxVariable": {
+      "dark": "on_surface",
+      "light": "on_surface"
+    },
+    "syntaxString": {
+      "dark": "string",
+      "light": "string"
+    },
+    "syntaxNumber": {
+      "dark": "number",
+      "light": "number"
+    },
+    "syntaxType": {
+      "dark": "type",
+      "light": "type"
+    },
+    "syntaxOperator": {
+      "dark": "number",
+      "light": "number"
+    },
+    "syntaxPunctuation": {
+      "dark": "on_surface_variant",
+      "light": "on_surface_variant"
+    }
+  }
+}

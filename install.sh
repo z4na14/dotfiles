@@ -25,7 +25,7 @@ SHELL_PACKAGES="kitty zsh mako pipewire-pulse wireplumber uwsm xdg-desktop-porta
 
 # Utilities
 UTILITY_PACKAGES="obs-studio mpv zathura zathura-pdf-poppler papers xarchiver unrar \
-                  nwg-displays nwg-look qt5ct qt6ct matugen qalculate-qt firefox \
+                  nwg-displays nwg-look qt5ct qt6ct qalculate-qt firefox \
                   btop atuin senpai syncthing syncthingtray claws-mail termdown tenacity \
 				  planify"
 
@@ -112,9 +112,6 @@ move_config () {
     sudo rm -rf /usr/share/icons/Bibata-Modern-Ice-Hyprcursor 
     sudo mv ./temp/theme_Extracted\ Theme /usr/share/icons/Bibata-Modern-Ice-Hyprcursor
     rm -rf temp
-
-    # Required GTK theme
-    sudo cp -r ./gtk_theme/* /usr/share/themes
 
     # SDDM theme
     sudo cp -r ./sddm/terminal /usr/share/sddm/themes

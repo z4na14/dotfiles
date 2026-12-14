@@ -1,0 +1,17 @@
+# Grey colorscheme; edit these values to retheme.
+
+background-color=#1e1f22
+text-color=#dedede
+border-color=#7aa2c8
+
+# Per-mode settings
+
+[mode=do-not-disturb]
+invisible=1
+on-notify=none
+
+[mode=silent]
+on-notify=none
+
+[urgency=high]
+border-color=#c05a5a

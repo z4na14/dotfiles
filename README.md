@@ -16,8 +16,8 @@
 | `SUPER + R`                        | Open Application Menu (`fuzzel`)                                  |
 | `CTRL + SHIFT + ESCAPE`            | Launch System Monitor (`kitty btop`)                              |
 | `SUPER + N`                        | Launch Wi-Fi / Network Manager (`kitty impala`)                   |
-| `SUPER + P`                        | Change background (Select via `fuzzel` + `matugen`)               |
-| `SUPER + SHIFT + P`                | Change background (Randomly via `/dev/random` + `matugen`)        |
+| `SUPER + P`                        | Change background (Select via `fuzzel`)                           |
+| `SUPER + SHIFT + P`                | Change background (Random via `/dev/random`)                      |
 | `SUPER + S`                        | Screenshot: Select region to clipboard (`grim` + `slurp`)         |
 | `SUPER + SHIFT + S`                | Screenshot: Select region to editor (`grim` + `slurp` + `swappy`) |
 | `SUPER + PRINT`                    | Screenshot: Copy active window to clipboard (`grim`)              |
@@ -280,36 +280,3 @@
 | ----------- | ------------------------- |
 | `<leader>?` | Show buffer-local keymaps |
 
-## Prerequisites for apps
-
-### Zen browser
-
-First, it must be installed throught the preferred way. Then,
-
-```
-toolkit.legacyUserProfileCustomizations.stylesheets
-```
-
-set to `true`.
-
-### Obsidian
-
-Matugen css must be linked to the snippets folder in your vault.
-
-```
-ln -s ~/.cache/obsidian-colors.css ~/Documents/<vault>/.obsidian/snippets/matugen.css
-```
-
-### OBS
-
-Theme must be selected in the config.
-
-### Steam (Not used right now, check commits for when config actually was there)
-
-https://github.com/kuska1/Material-Theme/
-
-Millenium client must be installed.
-
-https://github.com/SteamClientHomebrew/Millennium
-
-Custom client theme must be installed first, so CSS variables are applied correctly. Also, Color scheme shall be selected in the theme config.
