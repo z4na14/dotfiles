@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 ##############################################################################################
 # INSTALL ALL PACKAGES                                                                       #
@@ -13,13 +14,13 @@ SHELL_PACKAGES="kitty zsh mako pipewire-pulse wireplumber uwsm xdg-desktop-porta
                 waybar awww grim slurp swappy fuzzel cliphist thunar thunar-volman \
                 ristretto sddm fastfetch hyprlock hypridle bluez bluez-utils blueman networkmanager \
                 networkmanager-dmenu nm-connection-editor pavucontrol gvfs gvfs-smb gvfs-mtp gvfs-gphoto2 gvfs-dnssd \
-                duf dust bat lsd fzf qt6-virtualkeyboard qt6-imageformats qt5-graphicaleffects \
+                duf dust bat lsd qt6-virtualkeyboard qt6-imageformats qt5-graphicaleffects \
                 gnome-keyring xorg-xhost pqiv yazi ffmpeg 7zip zip unzip jq poppler fd ripgrep fzf zoxide \
                 resvg imagemagick ffmpegthumbnailer tumbler qt5-quickcontrols qt5-quickcontrols2 \
                 qt6-declarative qt6-svg xdg-utils shared-mime-info xdg-desktop-portal seahorse \
                 v4l2loopback-dkms perl-image-exiftool python-jinja python-pillow python-pystray \
                 python-pywebview python-pipx less xcur2png dnsmasq pipewire-libcamera \
-                sof-firmware alsa-ucm-conf which v4l2loopback-dkms font-manager dosfstools mtools man-db \
+                sof-firmware alsa-ucm-conf which font-manager dosfstools mtools man-db \
                 ghostscript libappindicator libcanberra libical libnotify poppler-glib noto-fonts-cjk \
                 go scrcpy aspell-en aspell-es tinyxxd thefuck"
 
@@ -56,8 +57,8 @@ install_laptop () {
     sudo pacman -Syyu $LAPTOP_PACKAGES
 
     # Modify copied waybar config to the laptop one
-    rm ~/.config/waybar/config.jsonc
-    ln ~/.config/waybar/config_laptop.jsonc ~/.config/waybar/config.jsonc
+    rm -f ~/.config/waybar/config.jsonc
+    ln -s ~/.config/waybar/config_laptop.jsonc ~/.config/waybar/config.jsonc
 }
 
 install_nvidia () {
@@ -99,14 +100,15 @@ move_config () {
 
     # Link desktop waybar config
     # (If laptop is used, config is different. See laptop flag)
-    rm ~/.config/waybar/config.jsonc
-    ln ~/.config/waybar/config_desktop.jsonc ~/.config/waybar/config.jsonc 
+    rm -f ~/.config/waybar/config.jsonc
+    ln -s ~/.config/waybar/config_desktop.jsonc ~/.config/waybar/config.jsonc
 
     sleep 10
 
     # Custom cursor
     sudo cp -r ./cursor/Bibata-Modern-Ice /usr/share/icons/
-    mkdir temp
+    rm -rf temp
+    mkdir -p temp
     hyprcursor-util -x /usr/share/icons/Bibata-Modern-Ice -o temp
     hyprcursor-util -c temp/extracted_Bibata-Modern-Ice -o temp
     sudo rm -rf /usr/share/icons/Bibata-Modern-Ice-Hyprcursor 
@@ -118,7 +120,7 @@ move_config () {
     sudo cp ./sddm/sddm.conf /etc/sddm.conf
 
     # Link zsh config
-    rm ~/.zshenv ~/.zshrc
+    rm -f ~/.zshenv ~/.zshrc
     ln -s $PWD/zsh/.zshenv ~/
     ln -s $PWD/zsh/.zshrc  ~/
 }
