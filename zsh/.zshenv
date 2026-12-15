@@ -3,6 +3,11 @@ if [[ $TERM == "xterm-kitty" ]]; then
 	fastfetch --config ~/.config/fastfetch/config-init.jsonc
 fi
 
+patata () {
+  cd "$(mktemp -td patata.XXXXXXXXXX)"
+  chmod -R 0700 .
+}
+
 alias ls='lsd -a'
 alias cat='bat'
 alias please='sudo'
